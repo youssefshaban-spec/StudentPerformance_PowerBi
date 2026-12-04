@@ -1,0 +1,32 @@
+table 'ml FeatureImportance'
+	lineageTag: 5bfa082a-4712-4553-a2af-3fee19502134
+
+	column Feature
+		dataType: string
+		lineageTag: 9d835788-9343-459b-8a61-2c0a2daa12ff
+		summarizeBy: none
+		sourceColumn: Feature
+
+		annotation SummarizationSetBy = Automatic
+
+	column Importance
+		dataType: double
+		lineageTag: cf0b8f87-2cc6-4f5a-a6c7-cd3aeee4fe37
+		summarizeBy: sum
+		sourceColumn: Importance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'ml FeatureImportance' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "ml", Item = "FeatureImportance"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

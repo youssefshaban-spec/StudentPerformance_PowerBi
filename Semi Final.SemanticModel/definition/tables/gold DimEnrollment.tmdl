@@ -1,0 +1,70 @@
+table 'gold DimEnrollment'
+	lineageTag: dd1a8963-79d2-410d-9a3e-9812eae9a060
+
+	column EnrollmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 17a9550e-d102-412a-83d5-5661636c5d66
+		summarizeBy: none
+		sourceColumn: EnrollmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentID
+		dataType: string
+		lineageTag: 904927ac-967f-4a92-b5f7-3f07ca6ec23d
+		summarizeBy: none
+		sourceColumn: EnrollmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LevelAtEnrollment
+		dataType: int64
+		formatString: 0
+		lineageTag: fb51dd14-4a9d-45b5-9639-45d66ea2daa9
+		summarizeBy: sum
+		sourceColumn: LevelAtEnrollment
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreditHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 39dcdcfe-4c13-4d00-82a8-51240348695a
+		summarizeBy: sum
+		sourceColumn: CreditHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegistrationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c994f31d-313e-4a68-bbe2-0b309bb296f6
+		summarizeBy: none
+		sourceColumn: RegistrationDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Withdrawn
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 00eccd67-7c21-4461-81bf-4aa8d1f30257
+		summarizeBy: none
+		sourceColumn: Withdrawn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold DimEnrollment' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimEnrollment"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"ml.FactRiskPrediction", "gold.FactWeeklySnapshot", "gold.FactSupport", "gold.FactLMSWeekly", "gold.FactFinalResult", "gold.FactAttendance", "gold.FactAssessment"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

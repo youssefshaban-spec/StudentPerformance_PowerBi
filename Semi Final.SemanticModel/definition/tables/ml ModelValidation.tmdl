@@ -1,0 +1,71 @@
+table 'ml ModelValidation'
+	lineageTag: e360de96-171b-485a-a7f4-5ea187735686
+
+	column Model
+		dataType: string
+		lineageTag: 87605723-a0e2-48d8-b780-0abd8306189f
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Threshold
+		dataType: double
+		lineageTag: 43bebeb4-9a02-40bd-ba32-1c5c62bd2f27
+		summarizeBy: sum
+		sourceColumn: Threshold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ValidationPrecision
+		dataType: double
+		lineageTag: 29b35924-7f70-4b01-a989-a1ad27bbb649
+		summarizeBy: sum
+		sourceColumn: ValidationPrecision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ValidationRecall
+		dataType: double
+		lineageTag: 17bc9e73-6c1c-4398-a67e-b9094d014e3e
+		summarizeBy: sum
+		sourceColumn: ValidationRecall
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ValidationFlagged
+		dataType: double
+		lineageTag: c26559fa-b235-4517-be7f-0f4081b72286
+		summarizeBy: sum
+		sourceColumn: ValidationFlagged
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ThresholdSelection
+		dataType: string
+		lineageTag: 43dfbd5e-9050-4f79-b4ef-c77801f2d311
+		summarizeBy: none
+		sourceColumn: ThresholdSelection
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ml ModelValidation' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "ml", Item = "ModelValidation"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"ml.ModelComparison"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

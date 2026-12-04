@@ -1,0 +1,141 @@
+table 'gold FactWeeklySnapshot'
+	lineageTag: 9a5bda61-639e-44d6-b98b-8846761275de
+
+	column SnapshotID
+		dataType: string
+		lineageTag: e8f6ef7b-39f9-4efa-b2b8-1e8a11fc8ed6
+		summarizeBy: none
+		sourceColumn: SnapshotID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d74675a8-523e-40f9-a0ba-f275110ade7b
+		summarizeBy: none
+		sourceColumn: EnrollmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 96614e25-4664-4481-be96-0f360131b8b2
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f073b3e-f5dd-4cac-918c-fdb7e55c49b0
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentID
+		dataType: string
+		lineageTag: a5763c18-6d80-45c8-88b3-4158bfe7fc90
+		summarizeBy: none
+		sourceColumn: EnrollmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SnapshotWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: f3a7daba-f0c4-4067-bea6-38409c3c8a22
+		summarizeBy: sum
+		sourceColumn: SnapshotWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttendancePctToDate
+		dataType: double
+		lineageTag: 0bb6bf66-bae6-4758-9ff6-086f00bb3a83
+		summarizeBy: sum
+		sourceColumn: AttendancePctToDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AbsencesToDate
+		dataType: int64
+		formatString: 0
+		lineageTag: d84c2ab5-2e20-421e-99c9-605680f27544
+		summarizeBy: sum
+		sourceColumn: AbsencesToDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column LMSEventsThisWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 76d99d17-8e45-4b67-8904-6fe6e27ad88d
+		summarizeBy: sum
+		sourceColumn: LMSEventsThisWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column LMSEventsRolling3Weeks
+		dataType: int64
+		formatString: 0
+		lineageTag: 4422df21-d3da-4c7b-959e-b33c5cdaa80b
+		summarizeBy: sum
+		sourceColumn: LMSEventsRolling3Weeks
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssignmentsDueToDate
+		dataType: int64
+		formatString: 0
+		lineageTag: 545f5102-bb84-482f-8c76-0c0a7ee15e59
+		summarizeBy: sum
+		sourceColumn: AssignmentsDueToDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssignmentsSubmittedToDate
+		dataType: int64
+		formatString: 0
+		lineageTag: 572c13a2-a950-4bcd-b79c-614a74d17619
+		summarizeBy: sum
+		sourceColumn: AssignmentsSubmittedToDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column LateSubmissionsToDate
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d08f2fa-90fa-4a20-bc2d-e65010b01655
+		summarizeBy: sum
+		sourceColumn: LateSubmissionsToDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssessmentAverageAvailableToDate
+		dataType: double
+		lineageTag: 45078489-735e-400a-bb1a-b6abf8ccffc2
+		summarizeBy: sum
+		sourceColumn: AssessmentAverageAvailableToDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold FactWeeklySnapshot' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactWeeklySnapshot"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"gold.DimStudent", "gold.DimEnrollment", "gold.DimCourse"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

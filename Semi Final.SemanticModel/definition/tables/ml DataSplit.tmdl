@@ -1,0 +1,41 @@
+table 'ml DataSplit'
+	lineageTag: 9a9b68b0-7486-4a29-a553-5d8733c203c4
+
+	column Category
+		dataType: string
+		lineageTag: 37abbb5e-dbaf-44e4-ac90-7ffee0c7bd50
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Records
+		dataType: int64
+		formatString: 0
+		lineageTag: bb4faf39-f0e7-414f-a42a-0539e19d45ed
+		summarizeBy: sum
+		sourceColumn: Records
+
+		annotation SummarizationSetBy = Automatic
+
+	column Percentage
+		dataType: double
+		lineageTag: 14ee4b53-7351-4ec7-a245-95ffb4dbe936
+		summarizeBy: sum
+		sourceColumn: Percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'ml DataSplit' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "ml", Item = "DataSplit"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

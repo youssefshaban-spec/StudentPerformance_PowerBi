@@ -1,0 +1,738 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 790.51552812270324
+          },
+          "nodeIndex": "gold DimAssessment",
+          "nodeLineageTag": "108d1b84-7751-4e52-8789-62d7d99c1621",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 991.52520835289329,
+            "y": 742.70504449946736
+          },
+          "nodeIndex": "gold DimCourse",
+          "nodeLineageTag": "4301e92a-0688-462e-b2c8-2830f96a9eca",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 672.63855305306186,
+            "y": 786.90327747631068
+          },
+          "nodeIndex": "gold DimEnrollment",
+          "nodeLineageTag": "dd1a8963-79d2-410d-9a3e-9812eae9a060",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1304.2906155665078,
+            "y": 719.85774867503255
+          },
+          "nodeIndex": "gold DimStudent",
+          "nodeLineageTag": "3bb0b68e-3cb0-49c5-9a52-3622821c4387",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 645.83201113861958,
+            "y": 0
+          },
+          "nodeIndex": "gold FactAssessment",
+          "nodeLineageTag": "55906cb0-d7b3-42f5-9b8a-83d44cfc71b6",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1037.0668223998916,
+            "y": 3.97243983981258
+          },
+          "nodeIndex": "gold FactAttendance",
+          "nodeLineageTag": "35923a3c-a9c5-4845-9f66-e77c460fa6db",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1700.2541236070924,
+            "y": 0
+          },
+          "nodeIndex": "gold FactFinalResult",
+          "nodeLineageTag": "3b0ed7c2-96bf-4b29-82d8-2d0e81aa1618",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 325.05097964527755,
+            "y": 5.9586597597188664
+          },
+          "nodeIndex": "gold FactLMSWeekly",
+          "nodeLineageTag": "b71a9659-fc94-4ccb-bbed-d2c6c536d0d7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2005.1943337725104,
+            "y": 0
+          },
+          "nodeIndex": "gold FactSupport",
+          "nodeLineageTag": "e9f2af3b-80e2-4a43-9795-cf845dd51bd7",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1390.1943419042057,
+            "y": 0
+          },
+          "nodeIndex": "gold FactWeeklySnapshot",
+          "nodeLineageTag": "9a5bda61-639e-44d6-b98b-8846761275de",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2833.6985733168035,
+            "y": 539.08132592796426
+          },
+          "nodeIndex": "ml ConfusionMatrix",
+          "nodeLineageTag": "a5d7bd2f-c3ab-4060-961d-fc8850fef8c6",
+          "size": {
+            "height": 223.43767315345804,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3177.1080057889235,
+            "y": 761.1301894162109
+          },
+          "nodeIndex": "ml DataSplit",
+          "nodeLineageTag": "9a9b68b0-7486-4a29-a553-5d8733c203c4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 294.30505014847358,
+            "y": 787.31458620747242
+          },
+          "nodeIndex": "ml FactRiskPrediction",
+          "nodeLineageTag": "71d05679-c3c6-4e18-b4b8-c6ec932ed196",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3163.0634598847969,
+            "y": 606.43323041397628
+          },
+          "nodeIndex": "ml FeatureImportance",
+          "nodeLineageTag": "5bfa082a-4712-4553-a2af-3fee19502134",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2340.1054859113851,
+            "y": 0
+          },
+          "nodeIndex": "ml ModelComparison",
+          "nodeLineageTag": "2f41b4d2-344f-4b4e-a5e3-ab19bf6b611f",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2166.77209921462,
+            "y": 612.12137061633837
+          },
+          "nodeIndex": "ml ModelValidation",
+          "nodeLineageTag": "e360de96-171b-485a-a7f4-5ea187735686",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 40.052554724883208,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 543.88971102394169,
+            "y": 40.558179326062088
+          },
+          "nodeIndex": "ml ConfusionMatrix",
+          "nodeLineageTag": "a5d7bd2f-c3ab-4060-961d-fc8850fef8c6",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1045.1376006110058,
+            "y": 267.04384364498003
+          },
+          "nodeIndex": "ml DataSplit",
+          "nodeLineageTag": "9a9b68b0-7486-4a29-a553-5d8733c203c4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1042.3956050532806,
+            "y": 475.52950796389797
+          },
+          "nodeIndex": "ml FactRiskPrediction",
+          "nodeLineageTag": "71d05679-c3c6-4e18-b4b8-c6ec932ed196",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1054.9571496948795,
+            "y": 75.747052985330413
+          },
+          "nodeIndex": "ml FeatureImportance",
+          "nodeLineageTag": "5bfa082a-4712-4553-a2af-3fee19502134",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 151.96121378262529
+          },
+          "nodeIndex": "ml ModelComparison",
+          "nodeLineageTag": "2f41b4d2-344f-4b4e-a5e3-ab19bf6b611f",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 574.36020306004366,
+            "y": 347.27992626476492
+          },
+          "nodeIndex": "ml ModelValidation",
+          "nodeLineageTag": "e360de96-171b-485a-a7f4-5ea187735686",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "ML",
+      "zoomValue": 63.287087723234038,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 336.60292251005541,
+            "y": 303.70045050652107
+          },
+          "nodeIndex": "gold FactAssessment",
+          "nodeLineageTag": "55906cb0-d7b3-42f5-9b8a-83d44cfc71b6",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 275.81877943528121,
+            "y": 699.51194883256676
+          },
+          "nodeIndex": "gold DimAssessment",
+          "nodeLineageTag": "108d1b84-7751-4e52-8789-62d7d99c1621",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 321.79986973582044
+          },
+          "nodeIndex": "gold DimCourse",
+          "nodeLineageTag": "4301e92a-0688-462e-b2c8-2830f96a9eca",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 741.75361611429355,
+            "y": 333.45096050538467
+          },
+          "nodeIndex": "gold DimEnrollment",
+          "nodeLineageTag": "dd1a8963-79d2-410d-9a3e-9812eae9a060",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 508.58550407499786,
+            "y": 0
+          },
+          "nodeIndex": "gold DimStudent",
+          "nodeLineageTag": "3bb0b68e-3cb0-49c5-9a52-3622821c4387",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Assessmant",
+      "zoomValue": 70.95554390096882,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 3,
+      "scrollPosition": {
+        "x": 0,
+        "y": 38.051994975450178
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.185025604305,
+            "y": 145.18647543031085
+          },
+          "nodeIndex": "gold FactAttendance",
+          "nodeLineageTag": "35923a3c-a9c5-4845-9f66-e77c460fa6db",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 9.78402202361201
+          },
+          "nodeIndex": "gold DimCourse",
+          "nodeLineageTag": "4301e92a-0688-462e-b2c8-2830f96a9eca",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 749.41400951780224,
+            "y": 95.834654012244883
+          },
+          "nodeIndex": "gold DimEnrollment",
+          "nodeLineageTag": "dd1a8963-79d2-410d-9a3e-9812eae9a060",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 383.9002611247285,
+            "y": 491.39229903243768
+          },
+          "nodeIndex": "gold DimStudent",
+          "nodeLineageTag": "3bb0b68e-3cb0-49c5-9a52-3622821c4387",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Attendence",
+      "zoomValue": 70.95554390096882,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 4,
+      "scrollPosition": {
+        "x": 0,
+        "y": 64.265589363621913
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.185025604305,
+            "y": 145.18647543031085
+          },
+          "nodeIndex": "gold FactFinalResult",
+          "nodeLineageTag": "3b0ed7c2-96bf-4b29-82d8-2d0e81aa1618",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 9.78402202361201
+          },
+          "nodeIndex": "gold DimCourse",
+          "nodeLineageTag": "4301e92a-0688-462e-b2c8-2830f96a9eca",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 921.35265348094742,
+            "y": 0
+          },
+          "nodeIndex": "gold DimEnrollment",
+          "nodeLineageTag": "dd1a8963-79d2-410d-9a3e-9812eae9a060",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 385.3095942719674,
+            "y": 515.350962535499
+          },
+          "nodeIndex": "gold DimStudent",
+          "nodeLineageTag": "3bb0b68e-3cb0-49c5-9a52-3622821c4387",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "FinalResult",
+      "zoomValue": 70.95554390096882,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 5,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.185025604305,
+            "y": 145.18647543031085
+          },
+          "nodeIndex": "gold FactSupport",
+          "nodeLineageTag": "e9f2af3b-80e2-4a43-9795-cf845dd51bd7",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 9.78402202361201
+          },
+          "nodeIndex": "gold DimCourse",
+          "nodeLineageTag": "4301e92a-0688-462e-b2c8-2830f96a9eca",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 711.57199458915909,
+            "y": 0
+          },
+          "nodeIndex": "gold DimEnrollment",
+          "nodeLineageTag": "dd1a8963-79d2-410d-9a3e-9812eae9a060",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 383.9002611247285,
+            "y": 491.39229903243768
+          },
+          "nodeIndex": "gold DimStudent",
+          "nodeLineageTag": "3bb0b68e-3cb0-49c5-9a52-3622821c4387",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Support",
+      "zoomValue": 63.287087723234038,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 6,
+      "scrollPosition": {
+        "x": 0,
+        "y": 76.667725360267639
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.1957458375764,
+            "y": 224.162332431442
+          },
+          "nodeIndex": "gold FactWeeklySnapshot",
+          "nodeLineageTag": "9a5bda61-639e-44d6-b98b-8846761275de",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 127.83643188403622
+          },
+          "nodeIndex": "gold DimCourse",
+          "nodeLineageTag": "4301e92a-0688-462e-b2c8-2830f96a9eca",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 600.28499194492781,
+            "y": -50
+          },
+          "nodeIndex": "gold DimEnrollment",
+          "nodeLineageTag": "dd1a8963-79d2-410d-9a3e-9812eae9a060",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 439.69571650466895,
+            "y": 574.3636654313201
+          },
+          "nodeIndex": "gold DimStudent",
+          "nodeLineageTag": "3bb0b68e-3cb0-49c5-9a52-3622821c4387",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "WeeklySnapshot",
+      "zoomValue": 70.95554390096882,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 7,
+      "scrollPosition": {
+        "x": 0,
+        "y": 251.40414861748852
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.1957458375764,
+            "y": 224.162332431442
+          },
+          "nodeIndex": "gold FactLMSWeekly",
+          "nodeLineageTag": "b71a9659-fc94-4ccb-bbed-d2c6c536d0d7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 32,
+            "y": 81.841761123291917
+          },
+          "nodeIndex": "gold DimCourse",
+          "nodeLineageTag": "4301e92a-0688-462e-b2c8-2830f96a9eca",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 600.28499194492781,
+            "y": -50
+          },
+          "nodeIndex": "gold DimEnrollment",
+          "nodeLineageTag": "dd1a8963-79d2-410d-9a3e-9812eae9a060",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 488.71952548507915,
+            "y": 620.87343292555545
+          },
+          "nodeIndex": "gold DimStudent",
+          "nodeLineageTag": "3bb0b68e-3cb0-49c5-9a52-3622821c4387",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "MsWeekly",
+      "zoomValue": 79.553182037699813,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "MsWeekly",
+  "defaultDiagram": "All tables"
+}

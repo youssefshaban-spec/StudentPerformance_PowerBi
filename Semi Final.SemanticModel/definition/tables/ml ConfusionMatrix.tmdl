@@ -1,0 +1,50 @@
+table 'ml ConfusionMatrix'
+	lineageTag: a5d7bd2f-c3ab-4060-961d-fc8850fef8c6
+
+	column Model
+		dataType: string
+		lineageTag: 897beb1e-7711-44c9-948f-6f3440693e24
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: b6009160-0774-4460-959a-3ce2022ac1f6
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Records
+		dataType: int64
+		formatString: 0
+		lineageTag: 515daa5c-d305-4818-879b-cacd1f5e175c
+		summarizeBy: sum
+		sourceColumn: Records
+
+		annotation SummarizationSetBy = Automatic
+
+	column Percentage
+		dataType: double
+		lineageTag: 63257b64-01a2-4c51-8da7-af319bc9fc39
+		summarizeBy: sum
+		sourceColumn: Percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'ml ConfusionMatrix' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "ml", Item = "ConfusionMatrix"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"ml.ModelComparison"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

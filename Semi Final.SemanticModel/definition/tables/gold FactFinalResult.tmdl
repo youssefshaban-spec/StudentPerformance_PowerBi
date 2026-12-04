@@ -1,0 +1,97 @@
+table 'gold FactFinalResult'
+	lineageTag: 3b0ed7c2-96bf-4b29-82d8-2d0e81aa1618
+
+	column EnrollmentID
+		dataType: string
+		lineageTag: 54c4edd3-8cc6-4a7d-88de-7da9d5f58d37
+		summarizeBy: none
+		sourceColumn: EnrollmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b807825-897e-4537-b968-b7197ac6e8d8
+		summarizeBy: none
+		sourceColumn: EnrollmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5dee9e7e-fb4b-4df4-b41a-6e570b73e0ba
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b34bd835-3134-46db-8c71-c81de7844d2b
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinalScore
+		dataType: double
+		lineageTag: 0a9aec27-568c-4bcf-9841-7ceb7965886e
+		summarizeBy: sum
+		sourceColumn: FinalScore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Passed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6cd4343f-69d0-4fab-9cdc-20e702a31ae6
+		summarizeBy: none
+		sourceColumn: Passed
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinalGradeBand
+		dataType: string
+		lineageTag: 7515a263-e0eb-4a02-926c-3b46be084144
+		summarizeBy: none
+		sourceColumn: FinalGradeBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column AtRiskFinalOutcome
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6eccd911-6129-4a2e-acd3-7ed3c172b7a5
+		summarizeBy: none
+		sourceColumn: AtRiskFinalOutcome
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutcomeAvailableDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 47e8fbb6-d9d4-4fa8-8a35-1cdeb4988295
+		summarizeBy: none
+		sourceColumn: OutcomeAvailableDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'gold FactFinalResult' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactFinalResult"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"gold.DimStudent", "gold.DimEnrollment", "gold.DimCourse"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,113 @@
+table 'gold FactLMSWeekly'
+	lineageTag: b71a9659-fc94-4ccb-bbed-d2c6c536d0d7
+
+	column LMSRecordID
+		dataType: string
+		lineageTag: 5842bcd5-1064-4c35-9c63-a6c08f58ad7f
+		summarizeBy: none
+		sourceColumn: LMSRecordID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e14570d3-4c7a-4c17-9733-fa0fc38721fd
+		summarizeBy: none
+		sourceColumn: EnrollmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b14c6ae-92dd-40b8-a028-ed4128204cfc
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a37b0216-d814-4a47-a996-ee6b88897827
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentID
+		dataType: string
+		lineageTag: 75da9e0d-f4c2-43e7-bedf-62e067917619
+		summarizeBy: none
+		sourceColumn: EnrollmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: 07a32098-6148-46b2-aa4d-a204a2a5159c
+		summarizeBy: sum
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoginCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 06f3a366-3d8c-42f1-be06-64146e479ce1
+		summarizeBy: sum
+		sourceColumn: LoginCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResourceViews
+		dataType: int64
+		formatString: 0
+		lineageTag: fda678c4-a892-4a71-b624-a95c86f34a46
+		summarizeBy: sum
+		sourceColumn: ResourceViews
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForumPosts
+		dataType: int64
+		formatString: 0
+		lineageTag: a99ba842-e6c0-4468-b733-f82286b1ef47
+		summarizeBy: sum
+		sourceColumn: ForumPosts
+
+		annotation SummarizationSetBy = Automatic
+
+	column VideoMinutes
+		dataType: double
+		lineageTag: 9c6bbd46-7240-4158-87c9-1e5fed15f7de
+		summarizeBy: sum
+		sourceColumn: VideoMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LastActivityDaysAgo
+		dataType: int64
+		formatString: 0
+		lineageTag: de527f6b-fcac-4c8e-a93b-5bc87f9f4316
+		summarizeBy: sum
+		sourceColumn: LastActivityDaysAgo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold FactLMSWeekly' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactLMSWeekly"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"gold.DimStudent", "gold.DimEnrollment", "gold.DimCourse"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

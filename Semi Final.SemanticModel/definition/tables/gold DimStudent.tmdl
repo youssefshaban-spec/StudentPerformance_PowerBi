@@ -1,0 +1,222 @@
+table 'gold DimStudent'
+	lineageTag: 3bb0b68e-3cb0-49c5-9a52-3622821c4387
+
+	column StudentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e84864b0-008f-4582-8d43-6f1a0f542292
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentID
+		dataType: string
+		lineageTag: 69f6cd91-6fac-4f00-9c38-588dbc2e858a
+		summarizeBy: none
+		sourceColumn: StudentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column University
+		dataType: string
+		lineageTag: a164469f-2224-4234-b862-c163af9409d4
+		summarizeBy: none
+		sourceColumn: University
+
+		annotation SummarizationSetBy = Automatic
+
+	column Faculty
+		dataType: string
+		lineageTag: 749e336c-eb77-431a-8c0a-f6a01cab8ae0
+		summarizeBy: none
+		sourceColumn: Faculty
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 8b651ddb-a82e-46e3-9cb9-419cef7199d8
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: a1895ab6-41a1-4245-8b75-dc8ce2fa1821
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 24f44da4-3785-45c9-806a-eaa0b962be75
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Residency
+		dataType: string
+		lineageTag: 9f3cac83-2b3a-4e1f-a682-d84984d4253a
+		summarizeBy: none
+		sourceColumn: Residency
+
+		annotation SummarizationSetBy = Automatic
+
+	column EntryYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 02b71cf5-5c5b-4737-9cc6-eb400dea754b
+		summarizeBy: sum
+		sourceColumn: EntryYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c66baed-cd65-4f69-b428-f1e97c578b73
+		summarizeBy: sum
+		sourceColumn: CurrentLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentStatus
+		dataType: string
+		lineageTag: 9ef05d69-dc98-45e6-8f71-2d978f1e1872
+		summarizeBy: none
+		sourceColumn: EnrollmentStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column AdmissionRoute
+		dataType: string
+		lineageTag: 62db6d6e-290e-4f59-ac93-06a46a6ffa3d
+		summarizeBy: none
+		sourceColumn: AdmissionRoute
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriorGPA
+		dataType: double
+		lineageTag: 3cf3d54f-58cf-488a-ac7d-dc817b4dab9c
+		summarizeBy: sum
+		sourceColumn: PriorGPA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PriorFailedCourses
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b5d9604-83d1-4022-9c9e-3155dbfb457f
+		summarizeBy: sum
+		sourceColumn: PriorFailedCourses
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriorAttendancePct
+		dataType: double
+		lineageTag: 8bab35cc-182a-4d0e-8d50-c6600929fce8
+		summarizeBy: sum
+		sourceColumn: PriorAttendancePct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EmploymentStatus
+		dataType: string
+		lineageTag: d876a541-c03a-439f-9a8b-399c479b8030
+		summarizeBy: none
+		sourceColumn: EmploymentStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column UsualStudyHoursPerWeek
+		dataType: double
+		lineageTag: 7a1d0756-c9de-47fe-851e-cfad96ff993d
+		summarizeBy: sum
+		sourceColumn: UsualStudyHoursPerWeek
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SleepHoursPerNight
+		dataType: double
+		lineageTag: bd94bd4f-aef6-4d63-8231-48d1234df2cf
+		summarizeBy: sum
+		sourceColumn: SleepHoursPerNight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CommuteMinutesOneWay
+		dataType: int64
+		formatString: 0
+		lineageTag: 73edc777-0079-4e35-8173-a4f71c6bc231
+		summarizeBy: sum
+		sourceColumn: CommuteMinutesOneWay
+
+		annotation SummarizationSetBy = Automatic
+
+	column InternetAccess
+		dataType: string
+		lineageTag: 34a2ce29-ed07-42f0-85e1-d536d8020c5a
+		summarizeBy: none
+		sourceColumn: InternetAccess
+
+		annotation SummarizationSetBy = Automatic
+
+	column HousingType
+		dataType: string
+		lineageTag: f20a9943-adec-4e7f-b542-a06e60efe553
+		summarizeBy: none
+		sourceColumn: HousingType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScholarshipStatus
+		dataType: string
+		lineageTag: 33412e60-1b9e-4b74-b45a-5aa3195a5fec
+		summarizeBy: none
+		sourceColumn: ScholarshipStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancialStrainSelfReport
+		dataType: string
+		lineageTag: e96868f1-1245-4a82-b2a3-820981850647
+		summarizeBy: none
+		sourceColumn: FinancialStrainSelfReport
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreferredSupport
+		dataType: string
+		lineageTag: 5e37be0c-ebed-488c-8e46-68f8d9eb9847
+		summarizeBy: none
+		sourceColumn: PreferredSupport
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold DimStudent' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimStudent"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"ml.FactRiskPrediction", "gold.FactWeeklySnapshot", "gold.FactSupport", "gold.FactLMSWeekly", "gold.FactFinalResult", "gold.FactAttendance", "gold.FactAssessment"}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Removed columns", {{"CurrentLevel", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

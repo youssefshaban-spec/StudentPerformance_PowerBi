@@ -1,0 +1,95 @@
+table 'gold FactAttendance'
+	lineageTag: 35923a3c-a9c5-4845-9f66-e77c460fa6db
+
+	column AttendanceRecordID
+		dataType: string
+		lineageTag: e704d53e-c1fa-4e24-8430-3990f351e1f8
+		summarizeBy: none
+		sourceColumn: AttendanceRecordID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b963a3e3-d683-401a-ad44-25808738a8bd
+		summarizeBy: none
+		sourceColumn: EnrollmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e4a89d94-b170-4e6f-967e-64a0aa5195d8
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d52ff7a7-0bec-4c7c-b6f6-fdb800670462
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentID
+		dataType: string
+		lineageTag: c6cdda94-942d-44c0-8ddd-6d3940fe65ee
+		summarizeBy: none
+		sourceColumn: EnrollmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: 018b7518-d57c-4739-9f41-85732b2113b1
+		summarizeBy: sum
+		sourceColumn: Week
+
+		annotation SummarizationSetBy = Automatic
+
+	column SessionNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 46855541-e9f9-4847-9849-b42c4b7b4d3e
+		summarizeBy: sum
+		sourceColumn: SessionNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClassDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1b4922ea-0720-43d4-8cd5-97ea73b9d7e9
+		summarizeBy: none
+		sourceColumn: ClassDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AttendanceStatus
+		dataType: string
+		lineageTag: 518e3e2f-7d00-4719-b067-0b481d71b6db
+		summarizeBy: none
+		sourceColumn: AttendanceStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold FactAttendance' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactAttendance"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"gold.DimStudent", "gold.DimEnrollment", "gold.DimCourse"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

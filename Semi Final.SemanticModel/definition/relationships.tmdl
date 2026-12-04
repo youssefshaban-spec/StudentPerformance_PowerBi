@@ -1,0 +1,147 @@
+relationship 9a99b801-5339-4218-b773-baea70859fde
+	fromColumn: 'gold FactAssessment'.AssessmentKey
+	toColumn: 'gold DimAssessment'.AssessmentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship b4515adf-38c1-40ab-9f85-c0551900b1a0
+	fromColumn: 'gold FactAssessment'.CourseKey
+	toColumn: 'gold DimCourse'.CourseKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2246bc6e-4276-4191-aaa1-c6fc6dfcf421
+	fromColumn: 'gold FactAssessment'.EnrollmentKey
+	toColumn: 'gold DimEnrollment'.EnrollmentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0bab33e5-9114-4390-8ab1-3ed18c2b57bf
+	fromColumn: 'gold FactAssessment'.StudentKey
+	toColumn: 'gold DimStudent'.StudentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship a38ba0c2-a092-422b-baad-41388b9da868
+	fromColumn: 'gold FactAttendance'.CourseKey
+	toColumn: 'gold DimCourse'.CourseKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship aa03dc05-b761-4ea6-bc36-22e2909b0c0b
+	fromColumn: 'gold FactAttendance'.EnrollmentKey
+	toColumn: 'gold DimEnrollment'.EnrollmentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2793096e-9cf2-4126-8b03-5d94c4ee2d95
+	fromColumn: 'gold FactAttendance'.StudentKey
+	toColumn: 'gold DimStudent'.StudentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 285f39b5-3993-4bf2-a65f-67b9da61910a
+	fromColumn: 'gold FactFinalResult'.CourseKey
+	toColumn: 'gold DimCourse'.CourseKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship c3943065-3dcf-4be8-b326-798ebccce7b5
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'gold FactFinalResult'.EnrollmentKey
+	toColumn: 'gold DimEnrollment'.EnrollmentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship afee6429-9c3b-420d-8eb1-8d973dfb7853
+	fromColumn: 'gold FactFinalResult'.StudentKey
+	toColumn: 'gold DimStudent'.StudentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship bbdb98ce-ea78-4774-91cc-1f3692e2bce5
+	fromColumn: 'gold FactLMSWeekly'.CourseKey
+	toColumn: 'gold DimCourse'.CourseKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2605f481-416c-4835-b1d1-0e34a0d2e8c7
+	fromColumn: 'gold FactLMSWeekly'.EnrollmentKey
+	toColumn: 'gold DimEnrollment'.EnrollmentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 84f9868c-43d2-4a97-bf3c-55629a67fe56
+	fromColumn: 'gold FactLMSWeekly'.StudentKey
+	toColumn: 'gold DimStudent'.StudentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 44b9609a-631e-45c8-81b2-3630391ac2b4
+	fromColumn: 'gold FactSupport'.CourseKey
+	toColumn: 'gold DimCourse'.CourseKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7d820960-d826-4598-ba39-91329a241e79
+	fromColumn: 'gold FactSupport'.EnrollmentKey
+	toColumn: 'gold DimEnrollment'.EnrollmentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7131155a-513c-4d33-a18a-6e695537bd76
+	fromColumn: 'gold FactSupport'.StudentKey
+	toColumn: 'gold DimStudent'.StudentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship d95760b0-3c29-4370-b11f-6b260ac0a33c
+	fromColumn: 'gold FactWeeklySnapshot'.CourseKey
+	toColumn: 'gold DimCourse'.CourseKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 80f57ad2-f437-4ee1-b2cd-02494a49a69a
+	fromColumn: 'gold FactWeeklySnapshot'.EnrollmentKey
+	toColumn: 'gold DimEnrollment'.EnrollmentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship ddb8883f-6428-4d35-9fe5-a17226ced50a
+	fromColumn: 'gold FactWeeklySnapshot'.StudentKey
+	toColumn: 'gold DimStudent'.StudentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5625b40c-3ed8-4da2-b967-968b709e94fe
+	fromColumn: 'ml ConfusionMatrix'.Model
+	toColumn: 'ml ModelComparison'.Model
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9f4e6204-0c19-44cf-99d3-f5f6e5efbd72
+	fromColumn: 'ml FactRiskPrediction'.CourseKey
+	toColumn: 'gold DimCourse'.CourseKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship f1ac63ff-68ee-47c1-a3ea-7cf0c001e1d7
+	fromColumn: 'ml FactRiskPrediction'.EnrollmentKey
+	toColumn: 'gold DimEnrollment'.EnrollmentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2b44b488-fca3-44d5-8068-6343ce13a497
+	fromColumn: 'ml FactRiskPrediction'.StudentKey
+	toColumn: 'gold DimStudent'.StudentKey
+
+	annotation PBI_IsFromSource = FS
+
+relationship 50ce2989-2943-4690-9831-ac99a229f630
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'ml ModelValidation'.Model
+	toColumn: 'ml ModelComparison'.Model
+
+	annotation PBI_IsFromSource = FS
+
