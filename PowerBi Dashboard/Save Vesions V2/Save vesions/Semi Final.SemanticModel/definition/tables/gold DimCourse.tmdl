@@ -1,0 +1,82 @@
+table 'gold DimCourse'
+	lineageTag: 4301e92a-0688-462e-b2c8-2830f96a9eca
+
+	column CourseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6646826c-44d5-465c-b796-9d84928660c7
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseID
+		dataType: string
+		lineageTag: c40dbf47-f239-495f-a794-db3350037d91
+		summarizeBy: none
+		sourceColumn: CourseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 3fb09c92-fbff-41d5-b18a-9881f62cc37d
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseName
+		dataType: string
+		lineageTag: a0308913-a397-4f95-a036-b03cc6707ad3
+		summarizeBy: none
+		sourceColumn: CourseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseType
+		dataType: string
+		lineageTag: 3e2db59c-df50-453f-bf0a-f95f50e2b0b0
+		summarizeBy: none
+		sourceColumn: CourseType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreditHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d39e135-ae63-439a-81ea-9985060421cf
+		summarizeBy: sum
+		sourceColumn: CreditHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column DifficultyLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 79439633-c66b-48f9-9c58-82ae5e5bf9ac
+		summarizeBy: sum
+		sourceColumn: DifficultyLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryMode
+		dataType: string
+		lineageTag: 68d2aa55-757b-4f3a-aef6-136686c34223
+		summarizeBy: none
+		sourceColumn: DeliveryMode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold DimCourse' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimCourse"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"ml.FactRiskPrediction", "gold.FactWeeklySnapshot", "gold.FactSupport", "gold.FactLMSWeekly", "gold.FactFinalResult", "gold.FactAttendance", "gold.FactAssessment"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

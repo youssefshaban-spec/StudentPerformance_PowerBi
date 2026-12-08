@@ -1,0 +1,94 @@
+table 'gold FactAssessment'
+	lineageTag: 55906cb0-d7b3-42f5-9b8a-83d44cfc71b6
+
+	column AssessmentID
+		dataType: string
+		lineageTag: ac77e5df-6354-401e-ab66-6ee9d7d1cd80
+		summarizeBy: none
+		sourceColumn: AssessmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d6ac47b2-7b9f-44b0-a97a-99192e627a03
+		summarizeBy: none
+		sourceColumn: EnrollmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 78606f75-df36-4f59-8bd8-fdc0fc65d0b5
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0808fe0f-8c9a-4c87-9bb4-2fde06730fef
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssessmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 50d5c26f-266b-49bc-a11c-747d54fc7b64
+		summarizeBy: none
+		sourceColumn: AssessmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentID
+		dataType: string
+		lineageTag: 4847de29-f5a8-4569-a617-1617d496122a
+		summarizeBy: none
+		sourceColumn: EnrollmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Score
+		dataType: double
+		lineageTag: 5ed43aaf-7e29-47d9-b52e-b53bbd208769
+		summarizeBy: sum
+		sourceColumn: Score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SubmissionStatus
+		dataType: string
+		lineageTag: 5f94c2c5-fe23-4cd9-b987-cb81d97515a2
+		summarizeBy: none
+		sourceColumn: SubmissionStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column LateSubmission
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e2eaee94-df0f-4531-adf3-59f7d6fd4664
+		summarizeBy: none
+		sourceColumn: LateSubmission
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold FactAssessment' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactAssessment"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"gold.DimStudent", "gold.DimEnrollment", "gold.DimCourse", "gold.DimAssessment"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

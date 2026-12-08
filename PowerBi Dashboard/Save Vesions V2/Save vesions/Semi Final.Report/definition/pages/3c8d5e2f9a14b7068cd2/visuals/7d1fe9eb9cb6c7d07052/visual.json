@@ -1,0 +1,190 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7d1fe9eb9cb6c7d07052",
+  "position": {
+    "x": 0,
+    "y": 627.9523497840031,
+    "z": 12,
+    "height": 452.41523759654405,
+    "width": 396.31574813457257,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ml ModelValidation"
+                    }
+                  },
+                  "Property": "Model"
+                }
+              },
+              "queryRef": "ml ModelValidation.Model",
+              "nativeQueryRef": "Model",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ml ModelValidation"
+                        }
+                      },
+                      "Property": "ValidationPrecision"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(ml ModelValidation.ValidationPrecision)",
+              "nativeQueryRef": "Average of ValidationPrecision"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "ml ModelValidation"
+                        }
+                      },
+                      "Property": "ValidationRecall"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(ml ModelValidation.ValidationRecall)",
+              "nativeQueryRef": "Average of ValidationRecall"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "ml ModelValidation"
+                      }
+                    },
+                    "Property": "ValidationPrecision"
+                  }
+                },
+                "Function": 1
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Validation Precision and Recall'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "21d4c58f9c8ba7aaf9d6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ml ModelValidation"
+              }
+            },
+            "Property": "Model"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f182727186b4fe82e777",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ml ModelValidation"
+                  }
+                },
+                "Property": "ValidationPrecision"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "60b30316b3ba2b391c17",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ml ModelValidation"
+                  }
+                },
+                "Property": "ValidationRecall"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

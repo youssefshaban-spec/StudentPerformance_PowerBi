@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "21014457b2550010ff56",
+  "position": {
+    "x": 672,
+    "y": 384.00000000000006,
+    "z": 10000,
+    "height": 216,
+    "width": 432,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold DimCourse"
+                    }
+                  },
+                  "Property": "CourseName"
+                }
+              },
+              "queryRef": "gold DimCourse.CourseName",
+              "nativeQueryRef": "CourseName",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ashraf_Measures"
+                    }
+                  },
+                  "Property": "At-Risk Students by Course"
+                }
+              },
+              "queryRef": "_Ashraf_Measures.At-Risk Students by Course",
+              "nativeQueryRef": "At-Risk Students by Course"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Ashraf_Measures"
+                  }
+                },
+                "Property": "At-Risk Students by Course"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1F1F1F'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

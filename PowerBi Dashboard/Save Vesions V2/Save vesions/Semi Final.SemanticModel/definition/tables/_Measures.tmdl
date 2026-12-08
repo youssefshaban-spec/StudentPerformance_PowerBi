@@ -1,0 +1,191 @@
+table _Measures
+	lineageTag: a705fd1e-184d-4b5f-b651-6bcc80805093
+
+	measure Enrollments = DISTINCTCOUNT('gold FactFinalResult'[EnrollmentKey])
+		formatString: 0
+		displayFolder: Core
+		lineageTag: f4a9ed04-e2cc-4ef7-8161-883e00aa982e
+
+	measure 'Total Students' = DISTINCTCOUNT('gold DimStudent'[StudentKey])
+		formatString: 0
+		displayFolder: Core
+		lineageTag: 3696988b-ab4c-4c78-abd6-e944f1043bfd
+
+	measure 'Avg Final Score' = AVERAGE('gold FactFinalResult'[FinalScore])
+		formatString: 0.0
+		displayFolder: Core
+		lineageTag: bdc52c9b-d37e-45c3-b74f-5e3e9516ab8d
+
+	measure 'Pass Rate' = DIVIDE(CALCULATE(COUNTROWS('gold FactFinalResult'), 'gold FactFinalResult'[Passed] = TRUE(), 'gold DimEnrollment'[Withdrawn] = FALSE()), CALCULATE(COUNTROWS('gold FactFinalResult'), 'gold DimEnrollment'[Withdrawn] = FALSE()))
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: 609d1345-e081-410d-a980-09eb953fab46
+
+	measure 'Withdrawal Rate' = DIVIDE(CALCULATE(COUNTROWS('gold DimEnrollment'), 'gold DimEnrollment'[Withdrawn] = TRUE()), COUNTROWS('gold DimEnrollment'))
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: f31f2be9-7763-45a0-a8dc-227f0ecea544
+
+	measure 'At Risk Rate' = DIVIDE(CALCULATE(COUNTROWS('gold FactFinalResult'), 'gold FactFinalResult'[AtRiskFinalOutcome] = TRUE()), COUNTROWS('gold FactFinalResult'))
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: 28d32bd5-3578-4e37-a170-54b56cfccd7e
+
+	measure 'Attendance Rate' = DIVIDE(CALCULATE(COUNTROWS('gold FactAttendance'), 'gold FactAttendance'[AttendanceStatus] = "Present"), COUNTROWS('gold FactAttendance'))
+		formatString: 0.0%
+		displayFolder: Attendance
+		lineageTag: 7f948361-9acc-4c37-9850-a19c08a7fb16
+
+	measure 'Absent Sessions' = CALCULATE(COUNTROWS('gold FactAttendance'), 'gold FactAttendance'[AttendanceStatus] = "Absent")
+		formatString: 0
+		displayFolder: Attendance
+		lineageTag: 9b30361f-486c-4a9a-b7d7-7daa81d11b57
+
+	measure 'Total Logins' = SUM('gold FactLMSWeekly'[LoginCount])
+		formatString: 0
+		displayFolder: LMS
+		lineageTag: 5efe4915-4704-47a3-bc33-1b28af707958
+
+	measure 'Avg Logins per Enrollment' = DIVIDE([Total Logins], DISTINCTCOUNT('gold FactLMSWeekly'[EnrollmentKey]))
+		formatString: 0.0
+		displayFolder: LMS
+		lineageTag: 60cf5fda-4329-44d7-bd8d-7f03d4af5d33
+
+	measure 'Avg Resource Views' = AVERAGE('gold FactLMSWeekly'[ResourceViews])
+		formatString: 0.0
+		displayFolder: LMS
+		lineageTag: 4ba74b38-3185-435d-9b9f-2e41869622fc
+
+	measure 'Avg Video Minutes' = AVERAGE('gold FactLMSWeekly'[VideoMinutes])
+		formatString: 0.0
+		displayFolder: LMS
+		lineageTag: 712efd41-a151-4b46-be40-161a759a8390
+
+	measure 'Avg Forum Posts' = AVERAGE('gold FactLMSWeekly'[ForumPosts])
+		formatString: 0.0
+		displayFolder: LMS
+		lineageTag: 4496ecbf-62a4-454c-82ce-b02cc3074f9e
+
+	measure 'Submission Rate' = DIVIDE(CALCULATE(COUNTROWS('gold FactAssessment'), 'gold FactAssessment'[SubmissionStatus] = "Submitted"), COUNTROWS('gold FactAssessment'))
+		formatString: 0.0%
+		displayFolder: Submission
+		lineageTag: f07f1d76-c0c6-428e-b741-0baef3696974
+
+	measure 'Missing Assessments' = CALCULATE(COUNTROWS('gold FactAssessment'), 'gold FactAssessment'[SubmissionStatus] = "Missing")
+		formatString: 0
+		displayFolder: Submission
+		lineageTag: 85df6c86-df7a-467f-b922-195c854f1f35
+
+	measure 'Late Submissions' = CALCULATE(COUNTROWS('gold FactAssessment'), 'gold FactAssessment'[LateSubmission] = TRUE())
+		formatString: 0
+		displayFolder: Submission
+		lineageTag: 331c6d0d-3e79-488e-8dbc-2fa498818ed2
+
+	measure 'Late Rate' = DIVIDE([Late Submissions], COUNTROWS('gold FactAssessment'))
+		formatString: 0.0%
+		displayFolder: Submission
+		lineageTag: 2138412a-cb7d-4b6d-968d-0cbca058b4d4
+
+	measure 'Avg Score (Submitted Only)' = CALCULATE(AVERAGE('gold FactAssessment'[Score]), 'gold FactAssessment'[SubmissionStatus] = "Submitted")
+		formatString: 0.0
+		displayFolder: Submission
+		lineageTag: ed3ff8ae-94ea-40a4-83f7-9b71577f4e3a
+
+	measure 'Support Events' = COUNTROWS('gold FactSupport')
+		formatString: 0
+		displayFolder: Support
+		lineageTag: 89f7f371-7dd9-4efd-8bcb-90fa0865647c
+
+	measure 'Participation Rate' = DIVIDE(CALCULATE(COUNTROWS('gold FactSupport'), 'gold FactSupport'[Participated] = TRUE()), COUNTROWS('gold FactSupport'))
+		formatString: 0.0%
+		displayFolder: Support
+		lineageTag: 754a8038-9709-451a-8b75-06e6f594c529
+
+	measure 'Follow-Up Completion Rate' = DIVIDE(CALCULATE(COUNTROWS('gold FactSupport'), 'gold FactSupport'[FollowUpCompleted] = TRUE()), COUNTROWS('gold FactSupport'))
+		formatString: 0.0%
+		displayFolder: Support
+		lineageTag: f9578d92-54c6-4986-8e3d-80aaebef2a8d
+
+	measure 'Avg Prior GPA' = AVERAGE('gold DimStudent'[PriorGPA])
+		formatString: 0.00
+		displayFolder: Background
+		lineageTag: ed9b2424-e6e9-4054-a74c-cfda96b52ed4
+
+	measure 'Avg Prior Attendance %' = AVERAGE('gold DimStudent'[PriorAttendancePct])
+		formatString: 0.0
+		displayFolder: Background
+		lineageTag: 1e7d6c7d-15a4-4338-804b-ef29657de665
+
+	measure 'Q7 Share' = DIVIDE(COUNTROWS('gold FactFinalResult'), CALCULATE(COUNTROWS('gold FactFinalResult'), ALL('gold FactFinalResult'[FinalGradeBand]))) * 100
+		formatString: 0
+		displayFolder: _Page2
+		lineageTag: 9c7debbe-a30d-40e4-b369-c27b656504a3
+
+	measure 'Q9 Value' = VAR c = SELECTEDVALUE(_Page2Helper[Category]) VAR e = VALUES('gold DimEnrollment'[EnrollmentKey]) RETURN SWITCH(c, "No missing", CALCULATE([Pass Rate], KEEPFILTERS(FILTER(e, CALCULATE(COUNTROWS('gold FactAssessment'), 'gold FactAssessment'[SubmissionStatus] = "Missing") = 0))), "Has missing", CALCULATE([Pass Rate], KEEPFILTERS(FILTER(e, CALCULATE(COUNTROWS('gold FactAssessment'), 'gold FactAssessment'[SubmissionStatus] = "Missing") > 0))), "No late", CALCULATE([Pass Rate], KEEPFILTERS(FILTER(e, CALCULATE(COUNTROWS('gold FactAssessment'), 'gold FactAssessment'[LateSubmission] = TRUE()) = 0))), "Has late", CALCULATE([Pass Rate], KEEPFILTERS(FILTER(e, CALCULATE(COUNTROWS('gold FactAssessment'), 'gold FactAssessment'[LateSubmission] = TRUE()) > 0))))
+		formatString: 0.0%
+		displayFolder: _Page2
+		lineageTag: 4fe9c043-5eb5-4d4b-bd67-dd98c1b14bac
+
+	measure 'Q9 Order' = SWITCH(SELECTEDVALUE(_Page2Helper[Category]), "No missing", 1, "Has missing", 2, "No late", 3, "Has late", 4)
+		formatString: 0
+		displayFolder: _Page2
+		lineageTag: 9ccc98ba-e9c8-4142-9e7c-057f50782dba
+
+	measure 'Q10 Value' = VAR c = SELECTEDVALUE(_Page2Helper[Category]) VAR e = VALUES('gold DimEnrollment'[EnrollmentKey]) RETURN SWITCH(c, "None", CALCULATE([Pass Rate], KEEPFILTERS(FILTER(e, CALCULATE(COUNTROWS('gold FactSupport')) = 0))), "Participated", CALCULATE([Pass Rate], KEEPFILTERS(FILTER(e, CALCULATE(COUNTROWS('gold FactSupport'), 'gold FactSupport'[Participated] = TRUE()) > 0))), "Advising", CALCULATE([Pass Rate], KEEPFILTERS(FILTER(e, CALCULATE(COUNTROWS('gold FactSupport'), 'gold FactSupport'[SupportType] = "Advising") > 0))), "Peer group", CALCULATE([Pass Rate], KEEPFILTERS(FILTER(e, CALCULATE(COUNTROWS('gold FactSupport'), 'gold FactSupport'[SupportType] = "Peer group") > 0))), "Tutoring", CALCULATE([Pass Rate], KEEPFILTERS(FILTER(e, CALCULATE(COUNTROWS('gold FactSupport'), 'gold FactSupport'[SupportType] = "Tutoring") > 0))))
+		formatString: 0.0%
+		displayFolder: _Page2
+		lineageTag: cfe81815-1fca-425b-bacb-18fb107b1caa
+
+	measure 'Q10 Remainder' = IF(ISBLANK([Q10 Value]), BLANK(), 1 - [Q10 Value])
+		formatString: 0.0%
+		displayFolder: _Page2
+		lineageTag: 2d579945-d4b8-4ebd-8ba2-70c63c2dd10e
+
+	measure 'Factor Gap' = VAR c = SELECTEDVALUE(_Page2Helper[Category]) RETURN 100 * SWITCH(c, "Employment", MAXX(VALUES('gold DimStudent'[EmploymentStatus]), [Pass Rate]) - MINX(VALUES('gold DimStudent'[EmploymentStatus]), [Pass Rate]), "Attendance", MAXX(VALUES('gold DimEnrollment'[AttendanceBand]), [Pass Rate]) - MINX(VALUES('gold DimEnrollment'[AttendanceBand]), [Pass Rate]), "Prior GPA", MAXX(VALUES('gold DimStudent'[PriorGPABand]), [Pass Rate]) - MINX(VALUES('gold DimStudent'[PriorGPABand]), [Pass Rate]), "LMS activity", MAXX(VALUES('gold DimEnrollment'[LMSBand]), [Pass Rate]) - MINX(VALUES('gold DimEnrollment'[LMSBand]), [Pass Rate]), "Missing", ABS(CALCULATE([Q9 Value], ALL(_Page2Helper), _Page2Helper[Category] = "No missing") - CALCULATE([Q9 Value], ALL(_Page2Helper), _Page2Helper[Category] = "Has missing")), "Late", ABS(CALCULATE([Q9 Value], ALL(_Page2Helper), _Page2Helper[Category] = "No late") - CALCULATE([Q9 Value], ALL(_Page2Helper), _Page2Helper[Category] = "Has late")), "Support", ABS(CALCULATE([Q10 Value], ALL(_Page2Helper), _Page2Helper[Category] = "None") - CALCULATE([Q10 Value], ALL(_Page2Helper), _Page2Helper[Category] = "Participated")))
+		formatString: 0.0
+		displayFolder: _Page2
+		lineageTag: 39fd82b8-b96d-49a4-9feb-e1ab8bce323b
+
+	measure 'Factor Gap Color' = VAR g = [Factor Gap] RETURN IF(ISBLANK(g), BLANK(), IF(g >= 6, "#1F3A5F", IF(g >= 2, "#4F7FB0", "#D5DAE3")))
+		formatString: @
+		displayFolder: _Page2
+		lineageTag: ce752428-f82e-4462-b81d-ab14e2b66f3d
+
+	measure 'At Risk Count Label' = FORMAT(CALCULATE(COUNTROWS('gold FactFinalResult'), 'gold FactFinalResult'[AtRiskFinalOutcome] = TRUE()), "#,0") & " at risk"
+		formatString: @
+		displayFolder: _Page2
+		lineageTag: 8d4ff1c6-51c0-4f90-8c93-ac17933196b0
+
+	measure 'At Risk Note' = FORMAT(CALCULATE(COUNTROWS('gold FactFinalResult'), 'gold FactFinalResult'[AtRiskFinalOutcome] = TRUE()), "#,0") & " of " & FORMAT(COUNTROWS('gold FactFinalResult'), "#,0")
+		formatString: @
+		displayFolder: _Page2
+		lineageTag: f650068f-6a30-41e7-92d2-24445d472804
+
+	measure 'KPI Pass Rate' = [Pass Rate]
+		formatString: 0.00%
+		displayFolder: _Page2
+		lineageTag: c2fd24b6-95b4-4b2f-b18a-d4e9faa1020a
+
+	measure 'KPI Avg Final Score' = [Avg Final Score]
+		formatString: 0.00
+		displayFolder: _Page2
+		lineageTag: 5f037ced-939d-4a3f-ac6e-db6b5222114c
+
+	measure 'KPI Enrollments' = [Enrollments]
+		formatString: #,##0
+		displayFolder: _Page2
+		lineageTag: 5fd3d2d8-3a49-44d4-821a-d97a3d734c2c
+
+	measure 'KPI At Risk Rate' = [At Risk Rate]
+		formatString: 0.00%
+		displayFolder: _Page2
+		lineageTag: 0840d14c-4015-43c6-bf4e-f316b3c33185
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [], {})
+				in
+					Source
+

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "076e8480efaaea705b1f",
+  "position": {
+    "x": 944,
+    "y": 256,
+    "z": 17006,
+    "height": 128,
+    "width": 304,
+    "tabOrder": 17006
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Ashraf_Measures"
+                    }
+                  },
+                  "Property": "Students Without Support"
+                }
+              },
+              "queryRef": "_Ashraf_Measures.Students Without Support",
+              "nativeQueryRef": "Students Without Support"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Ashraf_Measures"
+                  }
+                },
+                "Property": "Students Without Support"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "underline": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Ashraf_Measures.Students Without Support"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,100 @@
+table 'gold DimEnrollment'
+	lineageTag: dd1a8963-79d2-410d-9a3e-9812eae9a060
+
+	column EnrollmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 17a9550e-d102-412a-83d5-5661636c5d66
+		summarizeBy: none
+		sourceColumn: EnrollmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentID
+		dataType: string
+		lineageTag: 904927ac-967f-4a92-b5f7-3f07ca6ec23d
+		summarizeBy: none
+		sourceColumn: EnrollmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LevelAtEnrollment
+		dataType: int64
+		formatString: 0
+		lineageTag: fb51dd14-4a9d-45b5-9639-45d66ea2daa9
+		summarizeBy: sum
+		sourceColumn: LevelAtEnrollment
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreditHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 39dcdcfe-4c13-4d00-82a8-51240348695a
+		summarizeBy: sum
+		sourceColumn: CreditHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column RegistrationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c994f31d-313e-4a68-bbe2-0b309bb296f6
+		summarizeBy: none
+		sourceColumn: RegistrationDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Withdrawn
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 00eccd67-7c21-4461-81bf-4aa8d1f30257
+		summarizeBy: none
+		sourceColumn: Withdrawn
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttendancePresentSessions = CALCULATE(COUNTROWS('gold FactAttendance'), 'gold FactAttendance'[AttendanceStatus] = "Present")
+		dataType: int64
+		lineageTag: b0d4f358-1bdf-4733-a614-6483a11648a5
+
+	column AttendanceBand = SWITCH(TRUE(), 'gold DimEnrollment'[AttendancePresentSessions] <= 18, "1 Very Low", 'gold DimEnrollment'[AttendancePresentSessions] <= 20, "2 Low", 'gold DimEnrollment'[AttendancePresentSessions] = 21, "3 Moderate", "4 High")
+		dataType: string
+		lineageTag: ed95edd9-f7ab-480d-9d92-8a5260e6e700
+
+	column AttendanceBandLabel = MID('gold DimEnrollment'[AttendanceBand], 3, 20)
+		dataType: string
+		isHidden
+		lineageTag: 81271f4f-1987-45f4-b81d-1a242ba77fb0
+		sortByColumn: AttendanceBand
+
+	column SubmissionSubmitted = CALCULATE(COUNTROWS('gold FactAssessment'), 'gold FactAssessment'[SubmissionStatus] = "Submitted")
+		dataType: int64
+		lineageTag: f5c2a4fd-bf31-4347-8b93-1bf901914b5c
+
+	column SubmissionBand = SWITCH(TRUE(), 'gold DimEnrollment'[SubmissionSubmitted] <= 4, "1 Low", 'gold DimEnrollment'[SubmissionSubmitted] <= 6, "2 Moderate", "3 Complete")
+		dataType: string
+		lineageTag: afd72e77-c28c-43c2-a51f-7f4f525b06cd
+
+	column TotalLogins = CALCULATE(SUM('gold FactLMSWeekly'[LoginCount]))
+		dataType: int64
+		lineageTag: 19d2fbdf-858f-44ad-8c59-1d7451afa1cc
+
+	column LMSBand = SWITCH(TRUE(), 'gold DimEnrollment'[TotalLogins] <= 40, "1 Very Low", 'gold DimEnrollment'[TotalLogins] <= 50, "2 Medium", "3 High")
+		dataType: string
+		lineageTag: ff785662-7e48-4e2b-89b7-dfbf72b0da2c
+
+	partition 'gold DimEnrollment' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimEnrollment"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"ml.FactRiskPrediction", "gold.FactWeeklySnapshot", "gold.FactSupport", "gold.FactLMSWeekly", "gold.FactFinalResult", "gold.FactAttendance", "gold.FactAssessment"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "240ce95e5023e40596a0",
+  "position": {
+    "x": 325.98675863341714,
+    "y": 14.173337331887701,
+    "z": 1000,
+    "height": 100,
+    "width": 295,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kermina_Measures"
+                    }
+                  },
+                  "Property": "Enrollments with Final Result"
+                }
+              },
+              "queryRef": "_Kermina_Measures.Enrollments with Final Result",
+              "nativeQueryRef": "Enrollments with Final Result"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

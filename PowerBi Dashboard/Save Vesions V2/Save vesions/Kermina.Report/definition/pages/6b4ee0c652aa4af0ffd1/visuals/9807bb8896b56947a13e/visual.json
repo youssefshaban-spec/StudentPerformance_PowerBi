@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9807bb8896b56947a13e",
+  "position": {
+    "x": 1605,
+    "y": 15,
+    "z": 4000,
+    "height": 100,
+    "width": 295,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kermina_Measures"
+                    }
+                  },
+                  "Property": "Pass Rate %"
+                }
+              },
+              "queryRef": "_Kermina_Measures.Pass Rate %",
+              "nativeQueryRef": "Pass Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "79d55feadf8b40a3ecd1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Kermina_Measures"
+              }
+            },
+            "Property": "Pass Rate %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

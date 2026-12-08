@@ -1,0 +1,108 @@
+table 'ml FactRiskPrediction'
+	lineageTag: 71d05679-c3c6-4e18-b4b8-c6ec932ed196
+
+	column EnrollmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f6e8776-c607-4fa6-a514-4cb0c8527e75
+		summarizeBy: none
+		sourceColumn: EnrollmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f4552e8-2f04-45eb-bf92-b8be2050183d
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 579b263c-c1b4-42b9-9728-0068fd578ec8
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskProbability
+		dataType: double
+		lineageTag: b03e19f5-8e6e-4bcf-8747-62b1fb861ab0
+		summarizeBy: sum
+		sourceColumn: RiskProbability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PredictedAtRisk
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 40285e23-6e16-4cf3-9421-034f1863776a
+		summarizeBy: none
+		sourceColumn: PredictedAtRisk
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualAtRisk
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d50dc21c-873c-4f36-9ea8-e8a9bd56f7df
+		summarizeBy: none
+		sourceColumn: ActualAtRisk
+
+		annotation SummarizationSetBy = Automatic
+
+	column Student_AtRisk_Enrollments =
+			
+			CALCULATE(
+			    COUNTROWS('ml FactRiskPrediction'),
+			    'ml FactRiskPrediction'[PredictedAtRisk] = TRUE()
+			) + 0
+		formatString: 0
+		lineageTag: 7e23913f-cdcb-4936-b9eb-d95e69c97ee4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Student_Risk_Category = ```
+			
+			VAR CurrentStudent = 'ml FactRiskPrediction'[StudentKey]
+			VAR AtRiskCount = 
+			    CALCULATE(
+			        COUNTROWS('ml FactRiskPrediction'),
+			        FILTER(
+			            ALL('ml FactRiskPrediction'),
+			            'ml FactRiskPrediction'[StudentKey] = CurrentStudent &&
+			            'ml FactRiskPrediction'[PredictedAtRisk] = TRUE()
+			        )
+			    ) + 0
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    AtRiskCount >= 3, "High",
+			    AtRiskCount >= 2, "Medium",
+			    AtRiskCount >= 1, "Low",
+			    "SaveZone"
+			)
+			```
+		lineageTag: ce819f12-7a99-4d0a-93c4-af865329638d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ml FactRiskPrediction' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "ml", Item = "FactRiskPrediction"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"gold.DimStudent", "gold.DimEnrollment", "gold.DimCourse"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

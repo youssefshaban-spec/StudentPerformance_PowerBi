@@ -1,0 +1,65 @@
+table _Adhem_Measures
+	lineageTag: 59f32ccc-4f61-4e1c-b37b-60e75535b413
+
+	measure 'AtRisk Students' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('ml FactRiskPrediction'[StudentKey]),
+			    'ml FactRiskPrediction'[PredictedAtRisk] = TRUE()
+			)
+		formatString: 0
+		lineageTag: 61299eed-82fc-4860-bc26-25f14c19333d
+
+	measure 'High Risk Students' = CALCULATE(DISTINCTCOUNT('ml FactRiskPrediction'[StudentKey]),'ml FactRiskPrediction'[Student_Risk_Category] = "High")
+		formatString: 0
+		lineageTag: e6f67032-1fe2-4668-b978-87dda2b960b4
+
+	measure 'Medium Risk Students' = CALCULATE(DISTINCTCOUNT('ml FactRiskPrediction'[StudentKey]),'ml FactRiskPrediction'[Student_Risk_Category] = "Medium")
+		formatString: 0
+		lineageTag: d9e35a44-add4-442a-aa69-66fff02fbc0f
+
+	measure 'Low Risk Students' = CALCULATE(DISTINCTCOUNT('ml FactRiskPrediction'[StudentKey]),'ml FactRiskPrediction'[Student_Risk_Category] = "Low")
+		formatString: 0
+		lineageTag: db739473-4b8c-44d7-8525-bd6c049b23ca
+
+	measure 'SaveZone Students' = CALCULATE(DISTINCTCOUNT('ml FactRiskPrediction'[StudentKey]),'ml FactRiskPrediction'[Student_Risk_Category] = "SaveZone")
+		formatString: 0
+		lineageTag: ffb02446-7746-4ade-8567-3ab5f7145c27
+
+	measure 'Avg Risk Probability' = ```
+			
+			AVERAGEX(
+			    VALUES('ml FactRiskPrediction'[StudentKey]),
+			    CALCULATE(AVERAGE('ml FactRiskPrediction'[RiskProbability]))
+			)
+			
+			```
+		formatString: 0.00
+		lineageTag: bf46a809-7012-4ece-8858-0c062e7858e8
+
+	measure 'Importance %' = ```
+			
+			DIVIDE(
+			    SUM('ml FeatureImportance'[Importance]),
+			    CALCULATE(SUM('ml FeatureImportance'[Importance]), ALL('ml FeatureImportance'))
+			)
+			
+			```
+		formatString: 0.0%
+		lineageTag: c4cc5dcb-d56b-45ed-abf1-76670f130069
+
+	measure 'Total Students (Adhem)' = DISTINCTCOUNT('ml FactRiskPrediction'[StudentKey])
+		formatString: 0
+		lineageTag: 3a8edab6-b26a-4ef7-8b88-1c6730cc5f8c
+
+	partition _Mesure = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

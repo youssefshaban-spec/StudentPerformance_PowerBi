@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "10ff254afcec9bde1430",
+  "position": {
+    "x": 971,
+    "y": 130,
+    "z": 6000,
+    "height": 100,
+    "width": 295,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kermina_Measures"
+                    }
+                  },
+                  "Property": "Withdrawn Enrollments"
+                }
+              },
+              "queryRef": "_Kermina_Measures.Withdrawn Enrollments",
+              "nativeQueryRef": "Withdrawn Enrollments"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3b504cb941dc9cc3c751",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Kermina_Measures"
+              }
+            },
+            "Property": "Withdrawn Enrollments"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+table 'gold FactSupport'
+	lineageTag: e9f2af3b-80e2-4a43-9795-cf845dd51bd7
+
+	column SupportEventID
+		dataType: string
+		lineageTag: f5721c63-67c7-449d-af57-1c483c1f6894
+		summarizeBy: none
+		sourceColumn: SupportEventID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f73855d8-f375-4c24-aa55-03658c105365
+		summarizeBy: none
+		sourceColumn: EnrollmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StudentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: be4c777c-c4ad-47d0-b442-0b43ea355def
+		summarizeBy: none
+		sourceColumn: StudentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CourseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: a9a94bd5-ef3e-4d92-8e7f-a80d3cfdcf71
+		summarizeBy: none
+		sourceColumn: CourseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrollmentID
+		dataType: string
+		lineageTag: e2dd8a8c-f049-4a3f-b94d-80f3ac87080a
+		summarizeBy: none
+		sourceColumn: EnrollmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupportType
+		dataType: string
+		lineageTag: c9e51411-c5f6-4663-b1c5-f7ac11399832
+		summarizeBy: none
+		sourceColumn: SupportType
+
+		annotation SummarizationSetBy = Automatic
+
+	column EventWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: 030370c7-6ab3-404f-87e3-ecbfae31ce80
+		summarizeBy: sum
+		sourceColumn: EventWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column Participated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 40d255c2-4fb6-4eb6-81ac-a3ea8bbfb8dc
+		summarizeBy: none
+		sourceColumn: Participated
+
+		annotation SummarizationSetBy = Automatic
+
+	column FollowUpCompleted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e10db900-7021-480f-9541-e60621625400
+		summarizeBy: none
+		sourceColumn: FollowUpCompleted
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold FactSupport' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "FactSupport"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"gold.DimStudent", "gold.DimEnrollment", "gold.DimCourse"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

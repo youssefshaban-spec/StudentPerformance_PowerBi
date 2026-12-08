@@ -1,0 +1,39 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["gold DimAssessment","gold DimCourse","gold DimEnrollment","gold DimStudent","gold FactAssessment","gold FactAttendance","gold FactFinalResult","gold FactLMSWeekly","gold FactSupport","gold FactWeeklySnapshot","ml ConfusionMatrix","ml DataSplit","ml FactRiskPrediction","ml FeatureImportance","ml ModelComparison","ml ModelValidation","_Measures","_Kermina_Measures","_Adhem_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'gold DimAssessment'
+ref table 'gold DimCourse'
+ref table 'gold DimEnrollment'
+ref table 'gold DimStudent'
+ref table 'gold FactAssessment'
+ref table 'gold FactAttendance'
+ref table 'gold FactFinalResult'
+ref table 'gold FactLMSWeekly'
+ref table 'gold FactSupport'
+ref table 'gold FactWeeklySnapshot'
+ref table 'ml ConfusionMatrix'
+ref table 'ml DataSplit'
+ref table 'ml FactRiskPrediction'
+ref table 'ml FeatureImportance'
+ref table 'ml ModelComparison'
+ref table 'ml ModelValidation'
+ref table _Measures
+ref table _Page2Helper
+ref table _Kermina_Measures
+ref table _Adhem_Measures
+ref table _Ashraf_Measures
+
+ref cultureInfo en-US
+

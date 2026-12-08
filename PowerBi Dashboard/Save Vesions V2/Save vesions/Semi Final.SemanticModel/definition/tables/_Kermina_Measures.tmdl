@@ -1,0 +1,65 @@
+table _Kermina_Measures
+	lineageTag: 2e6b8f14-90c3-4d7a-b1a5-6c3d9e0f7a42
+
+	measure 'ToTal Student' = DISTINCTCOUNT ( 'gold FactFinalResult'[StudentKey] )
+		formatString: 0
+		displayFolder: Kermina Dashboard
+		lineageTag: 043dc75f-18fe-4b07-ad15-869d18123761
+
+	measure 'Enrollments with Final Result' = COUNTROWS ( 'gold FactFinalResult' )
+		formatString: 0
+		displayFolder: Kermina Dashboard
+		lineageTag: a34091d0-d1b2-49e9-898e-6d3a2c19becc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Pass Rate %' = DIVIDE ( CALCULATE ( COUNTROWS ( 'gold FactFinalResult' ), 'gold FactFinalResult'[Passed] = TRUE () ), [Enrollments with Final Result] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Kermina Dashboard
+		lineageTag: e498a0ec-f9c4-4b83-bf61-53d8bfe3c080
+
+	measure 'Fail Rate %' = DIVIDE ( CALCULATE ( COUNTROWS ( 'gold FactFinalResult' ), 'gold FactFinalResult'[Passed] = FALSE () ), [Enrollments with Final Result] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Kermina Dashboard
+		lineageTag: 4e993de3-e4a9-47c0-a119-1d538b4a7199
+
+	measure 'Withdrawn Enrollments' = CALCULATE ( COUNTROWS ( 'gold FactFinalResult' ), 'gold DimEnrollment'[Withdrawn] = TRUE () )
+		formatString: 0
+		displayFolder: Kermina Dashboard
+		lineageTag: 6ca39273-9afa-471e-9c85-779ace419b70
+
+	measure 'Withdrawal Rate %' = DIVIDE ( [Withdrawn Enrollments], [Enrollments with Final Result] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Kermina Dashboard
+		lineageTag: b9178b18-08ba-4f94-941f-120e9d96a02e
+
+	measure 'At-Risk Enrollments' = CALCULATE ( COUNTROWS ( 'gold FactFinalResult' ), 'gold FactFinalResult'[AtRiskFinalOutcome] = TRUE () )
+		formatString: 0
+		displayFolder: Kermina Dashboard
+		lineageTag: 6bcb30eb-c741-4a34-8d23-409d54ded6eb
+
+	measure 'At-Risk Students' = CALCULATE ( DISTINCTCOUNT ( 'gold FactFinalResult'[StudentKey] ), 'gold FactFinalResult'[AtRiskFinalOutcome] = TRUE () )
+		formatString: 0
+		displayFolder: Kermina Dashboard
+		lineageTag: e65f08fa-92f3-4e92-a9f0-340f47f67ea9
+
+	measure 'At-Risk Rate %' = DIVIDE ( [At-Risk Enrollments], [Enrollments with Final Result] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Kermina Dashboard
+		lineageTag: 32f78bbd-239c-4ba1-bae1-b92bfa3550fe
+
+	measure 'Enrollments without Final Result' = [Total Enrollments] - [Enrollments with Final Result]
+		formatString: 0
+		displayFolder: Kermina Dashboard
+		lineageTag: 4414228e-c7ba-4af0-aee0-3094b1262a1d
+
+	partition _Kermina_Measures = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [], {})
+				in
+					Source
+
+	annotation PBI_ResultType = Table
+

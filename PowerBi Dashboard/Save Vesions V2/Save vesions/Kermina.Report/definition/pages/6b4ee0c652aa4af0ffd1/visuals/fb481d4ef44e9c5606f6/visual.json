@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fb481d4ef44e9c5606f6",
+  "position": {
+    "x": 20,
+    "y": 130,
+    "z": 10000,
+    "height": 100,
+    "width": 295,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kermina_Measures"
+                    }
+                  },
+                  "Property": "At-Risk Rate %"
+                }
+              },
+              "queryRef": "_Kermina_Measures.At-Risk Rate %",
+              "nativeQueryRef": "At-Risk Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c81a4cd771dd1d012896",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Kermina_Measures"
+              }
+            },
+            "Property": "At-Risk Rate %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,318 @@
+table _Ashraf_Measures
+	lineageTag: 1a36b38a-0de0-4d00-8373-032db6ee1a4c
+
+	measure 'Total Students (Ashraf)' = ```
+			
+			COUNTROWS('_Ashraf_Measures')
+			
+			```
+		formatString: 0
+		lineageTag: b1aa9feb-9c2a-4854-8216-ccd756cb38a2
+
+	measure 'High Risk Students (Ashraf)' = ```
+			
+			CALCULATE(
+			    [Total Students (Ashraf)],
+			    '_Ashraf_Measures'[Risk Level] = "High Risk"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: a7917ce3-cc34-40d2-9369-70a43483b8eb
+
+	measure 'Medium Risk Students (Ashraf)' = ```
+			
+			CALCULATE(
+			    [Total Students (Ashraf)],
+			    '_Ashraf_Measures'[Risk Level] = "Medium Risk"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: f7d19d79-b6db-42ce-a868-bac67f56941c
+
+	measure 'Low Risk Students (Ashraf)' = ```
+			
+			CALCULATE(
+			    [Total Students (Ashraf)],
+			    '_Ashraf_Measures'[Risk Level] = "Low Risk"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: a42d003e-7ced-432b-8fc8-b43e209bae01
+
+	measure 'At Risk Students' = ```
+			
+			CALCULATE(
+			    [Total Students (Ashraf)],
+			    '_Ashraf_Measures'[At Risk Enrollments] > 0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 1a0533a6-76cf-4d0f-a084-bb26457bba1f
+
+	measure 'Not At Risk Students' = ```
+			
+			[Total Students (Ashraf)] - [At Risk Students]
+			
+			```
+		formatString: 0
+		lineageTag: 9c204c5f-ec81-4918-92c0-6268f68eccf8
+
+	measure 'Risk Rate' =
+			
+			DIVIDE(
+			    [At Risk Students],
+			    [Total Students (Ashraf)],
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a3ba6479-9aa9-43b2-88b3-1d530be5d051
+
+	measure 'At-Risk Students Count' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('ml FactRiskPrediction'[StudentKey]),
+			    'ml FactRiskPrediction'[PredictedAtRisk] = TRUE()
+			)
+			
+			
+			```
+		formatString: 0
+		lineageTag: b81a960b-fd1c-417c-b0e1-916bbc2bfa7a
+
+	measure 'Critical Risk Students' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('_Ashraf_Measures'[StudentKey]),
+			    '_Ashraf_Measures'[Risk Level] = "High Risk"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: e381bcc2-51e6-4b65-ac7e-302513e7582a
+
+	measure 'Students Needing Support' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('_Ashraf_Measures'[StudentKey]),
+			    FILTER(
+			        '_Ashraf_Measures',
+			        RELATED('gold DimStudent'[PreferredSupport]) <> "None"
+			            && NOT ISBLANK(
+			                RELATED('gold DimStudent'[PreferredSupport])
+			            )
+			    )
+			)
+		formatString: 0
+		lineageTag: 9d75fb30-b1c2-431c-9797-ecbaaac7fc14
+
+	measure 'Students Without Support' =
+			
+			[Debug Unique Risk Students] - [Students Needing Support]
+		formatString: 0
+		lineageTag: eb45a6d4-d7b2-4cac-8b1d-cb05313ce840
+
+	measure 'Total Unique Students' =
+			
+			DISTINCTCOUNT('gold DimStudent'[StudentKey])
+		formatString: 0
+		lineageTag: d5ec31bb-3741-4aae-9360-3b559d4dca12
+
+	measure 'Debug Rows' =
+			
+			COUNTROWS('_Ashraf_Measures')
+		formatString: 0
+		lineageTag: 81816fa9-5dba-4fa5-93ea-9cbbb20845af
+
+	measure 'Debug Unique Risk Students' =
+			
+			DISTINCTCOUNT('_Ashraf_Measures'[StudentKey])
+		formatString: 0
+		lineageTag: ca17ab15-f84f-472a-92e5-bf2dcfed7403
+
+	measure 'Debug Unique Dim Students' =
+			
+			DISTINCTCOUNT('gold DimStudent'[StudentKey])
+		formatString: 0
+		lineageTag: ab728f64-c652-4973-b930-82e02dc946cf
+
+	measure 'At-Risk Students by Course' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT(
+			        'ml FactRiskPrediction'[StudentKey]
+			    ),
+			    'ml FactRiskPrediction'[PredictedAtRisk] = TRUE()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 5b2184ef-e60a-4003-8376-dd26d9477bd8
+
+	measure 'Total Predicted Students' = ```
+			
+			DISTINCTCOUNT(
+			    'ml FactRiskPrediction'[StudentKey]
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 488653d5-1a19-4ba6-9cfc-cf379204e00d
+
+	measure 'At-Risk Rate by Faculty' = ```
+			
+			DIVIDE(
+			    [At-Risk Students Count],
+			    [Total Predicted Students],
+			    0
+			)
+			
+			```
+		formatString: #,0.0%;-#,0.0%;#,0.0%
+		lineageTag: f2d3576b-12a7-4263-a1bf-e09238eb19ef
+
+	measure 'Average Risk Probability' =
+			
+			AVERAGE(
+			    'ml FactRiskPrediction'[RiskProbability]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0262e541-818a-44ec-b42a-f1a63e8c545f
+
+	measure 'Attendance Rate (Ashraf)' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('gold FactAttendance'),
+			        'gold FactAttendance'[AttendanceStatus] = "Present"
+			    ),
+			    COUNTROWS('gold FactAttendance'),
+			    0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5f4f6b2d-3146-480f-8d9c-f7d2f3004fb7
+
+	column StudentKey
+		formatString: 0
+		lineageTag: aaea7ef3-11e0-4b85-b5ab-2b7009e62951
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: ml FactRiskPrediction[StudentKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Max Risk'
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 08d64f0a-9465-48ea-a8f8-e6c48da92ee0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Max Risk]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'At Risk Enrollments'
+		formatString: 0
+		lineageTag: fc7b027d-71a9-4a9f-8c3d-72bb4f1d6ef2
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [At Risk Enrollments]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Enrollments'
+		formatString: 0
+		lineageTag: 41e0297c-d615-4bd2-9113-82382c2c6d3c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Total Enrollments]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Level' = ```
+			
+			SWITCH(
+			    TRUE(),
+			    '_Ashraf_Measures'[Max Risk] >= 0.80, "High Risk",
+			    '_Ashraf_Measures'[Max Risk] >= 0.60, "Medium Risk",
+			    "Low Risk"
+			)
+			
+			```
+		lineageTag: 5b708e45-06b2-45a6-a521-f812ef3dab3e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Risk Probability Band' = ```
+			
+			VAR P = '_Ashraf_Measures'[Max Risk]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    P < 0.2, "0-20%",
+			    P < 0.4, "20-40%",
+			    P < 0.6, "40-60%",
+			    P < 0.8, "60-80%",
+			    "80-100%"
+			)
+			
+			```
+		lineageTag: 4bd54bf2-65d3-4fbf-8e4b-9611705e65ea
+		summarizeBy: none
+		sortByColumn: 'Risk Band Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Risk Band Sort' = ```
+			
+			VAR P = '_Ashraf_Measures'[Max Risk]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    P < 0.2, 1,
+			    P < 0.4, 2,
+			    P < 0.6, 3,
+			    P < 0.8, 4,
+			    5
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 8ca70a2f-34f1-4e9f-8f9f-78f076b927a1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Ashraf_Measures = calculated
+		mode: import
+		source = ```
+				
+				ADDCOLUMNS(
+				    SUMMARIZE(
+				        'ml FactRiskPrediction',
+				        'ml FactRiskPrediction'[StudentKey]
+				    ),
+				    "Max Risk",
+				        CALCULATE(
+				            MAX('ml FactRiskPrediction'[RiskProbability])
+				        ),
+				    "At Risk Enrollments",
+				        CALCULATE(
+				            COUNTROWS('ml FactRiskPrediction'),
+				            'ml FactRiskPrediction'[PredictedAtRisk] = TRUE()
+				        ),
+				    "Total Enrollments",
+				        CALCULATE(
+				            COUNTROWS('ml FactRiskPrediction')
+				        )
+				)
+				
+				```
+
+	annotation PBI_Id = 9467a9b470bf4148a66c0874b267cff0
+

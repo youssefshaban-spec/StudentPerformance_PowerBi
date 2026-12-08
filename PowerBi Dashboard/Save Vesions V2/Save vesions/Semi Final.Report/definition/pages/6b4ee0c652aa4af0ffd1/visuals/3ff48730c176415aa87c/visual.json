@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "3ff48730c176415aa87c",
+  "position": {
+    "x": 20,
+    "y": 640,
+    "z": 15000,
+    "height": 400,
+    "width": 610,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold FactFinalResult"
+                    }
+                  },
+                  "Property": "FinalGradeBand"
+                }
+              },
+              "queryRef": "gold FactFinalResult.FinalGradeBand",
+              "nativeQueryRef": "FinalGradeBand",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Kermina_Measures"
+                    }
+                  },
+                  "Property": "Enrollments with Final Result"
+                }
+              },
+              "queryRef": "_Kermina_Measures.Enrollments with Final Result",
+              "nativeQueryRef": "Enrollments with Final Result"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold FactFinalResult"
+                  }
+                },
+                "Property": "FinalGradeBand"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

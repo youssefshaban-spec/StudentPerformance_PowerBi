@@ -1,0 +1,74 @@
+table 'gold DimAssessment'
+	lineageTag: 108d1b84-7751-4e52-8789-62d7d99c1621
+
+	measure 'Total Enrollments' = DISTINCTCOUNT('gold DimEnrollment'[EnrollmentKey])
+		formatString: 0
+		lineageTag: e81bcbce-36e2-4b88-9b58-1f1c5b913f88
+
+	column AssessmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8fb23bf4-1c39-489d-96d1-64259e28f0c2
+		summarizeBy: none
+		sourceColumn: AssessmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssessmentName
+		dataType: string
+		lineageTag: dd9eb8dd-7f7a-41c7-8000-275c87f49ab5
+		summarizeBy: none
+		sourceColumn: AssessmentName
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssessmentType
+		dataType: string
+		lineageTag: e3521105-73d5-478b-8cdd-43312f991e55
+		summarizeBy: none
+		sourceColumn: AssessmentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekDue
+		dataType: int64
+		formatString: 0
+		lineageTag: d434ebfb-3e7b-493b-95db-c219e7c6c597
+		summarizeBy: none
+		sourceColumn: WeekDue
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7fe050f0-df46-4dfa-8860-20bfa6e9927f
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Weight
+		dataType: double
+		lineageTag: ff888df1-5911-4c06-8d4a-00e542fa5b97
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold DimAssessment' = m
+		mode: import
+		source =
+				let
+				  Source = Sql.Database("196.221.145.204", "StudentPerformanceDWH"),
+				  #"Navigation 1" = Source{[Schema = "gold", Item = "DimAssessment"]}[Data],
+				  #"Removed columns" = Table.RemoveColumns(#"Navigation 1", {"gold.FactAssessment"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

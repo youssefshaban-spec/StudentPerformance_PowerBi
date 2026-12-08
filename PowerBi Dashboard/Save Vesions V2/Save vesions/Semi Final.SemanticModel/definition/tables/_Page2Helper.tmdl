@@ -1,0 +1,30 @@
+/// Display-only table. Holds no data and has no relationships. Turns one measure into several categories for Page 2 (Q9, Q10, factor gap).
+table _Page2Helper
+	lineageTag: fda13b34-6236-455c-9c89-86ca409717d9
+
+	column Group
+		dataType: string
+		displayFolder: _Page2
+		lineageTag: 9f631283-de22-442b-8ff4-0e9d50184140
+		summarizeBy: none
+		sourceColumn: [Group]
+
+	column Category
+		dataType: string
+		displayFolder: _Page2
+		lineageTag: 449a703a-381e-42c8-9e5a-f84495d04d0a
+		summarizeBy: none
+		sourceColumn: [Category]
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		displayFolder: _Page2
+		lineageTag: b7a73ed0-a134-4222-a3fe-c00a70ec6663
+		summarizeBy: none
+		sourceColumn: [SortOrder]
+
+	partition _Page2Helper = calculated
+		mode: import
+		source = DATATABLE("Group", STRING, "Category", STRING, "SortOrder", INTEGER, {{"Missing", "No missing", 1}, {"Missing", "Has missing", 2}, {"Late", "No late", 1}, {"Late", "Has late", 2}, {"Support", "None", 1}, {"Support", "Participated", 2}, {"Support", "Advising", 3}, {"Support", "Peer group", 4}, {"Support", "Tutoring", 5}, {"Factor", "Employment", 1}, {"Factor", "Attendance", 2}, {"Factor", "Prior GPA", 3}, {"Factor", "LMS activity", 4}, {"Factor", "Missing", 5}, {"Factor", "Late", 6}, {"Factor", "Support", 7}})
+

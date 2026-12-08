@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Kermina"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1844e943-51ec-455e-947c-4c87ee1831ad"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "5b2c8d1e9f3a47c60d84",
+  "displayName": "Student Risk Classification",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "borderColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": -0.1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "7118fb72aac374fcac9a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "2251974255abfc613533",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "8b2ca04a4b28e67912e2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "1398c59783af03820e03",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dba02ab4d53ce919c334",
+      "target": "5ce29e36fc7f0a68c858",
+      "type": "DataFilter"
+    },
+    {
+      "source": "2251974255abfc613533",
+      "target": "5ce29e36fc7f0a68c858",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8b2ca04a4b28e67912e2",
+      "target": "5b858fc94adbae45311f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "791d06db31add18249eb",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "21014457b2550010ff56",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "3e0c01dcd183421500f0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "dbe3f5bb7a525cf0f39f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "03f9fd26fc3aff082235",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "eb2f98c661edaa001492",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5ce29e36fc7f0a68c858",
+      "target": "6370a28f8bb1f2b4b303",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1398c59783af03820e03",
+      "target": "8b2ca04a4b28e67912e2",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1398c59783af03820e03",
+      "target": "2251974255abfc613533",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1398c59783af03820e03",
+      "target": "5b858fc94adbae45311f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1398c59783af03820e03",
+      "target": "7f0d6f0d33aacf8ff3b3",
+      "type": "NoFilter"
+    },
+    {
+      "source": "1398c59783af03820e03",
+      "target": "21014457b2550010ff56",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1398c59783af03820e03",
+      "target": "3e0c01dcd183421500f0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1398c59783af03820e03",
+      "target": "7118fb72aac374fcac9a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1398c59783af03820e03",
+      "target": "dbe3f5bb7a525cf0f39f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1398c59783af03820e03",
+      "target": "03f9fd26fc3aff082235",
+      "type": "DataFilter"
+    },
+    {
+      "source": "1398c59783af03820e03",
+      "target": "eb2f98c661edaa001492",
+      "type": "DataFilter"
+    }
+  ]
+}
